@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paddle Me Baby</title>
+<meta name="claude:search" content="Strona internetowa wypożyczalni kajaków Paddle Me Baby we Wrocławiu, w ciemnej różowo-złotej kolorystyce, z przełącznikiem języka polski/angielski. Pokazuje ofertę dwuosobowych kajaków na Odrze: randki w ciemno, wypady ze znajomymi i team building. Ma cennik z kalkulatorem, formularz rezerwacji przygotowujący wiadomość do skopiowania oraz dane kontaktowe. Kayak rental website, landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700;1,900&family=Great+Vibes&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap">
+<style>
+/* Layout: one dark night-on-the-river column; full-width bands with a 1120px inner wrapper; the logo mark leads the hero, the price calculator and booking form close the page. PL/EN switch in the header. */
+:root {
+  --ground: #1C0A12;
+  --ground-2: #2A0F1B;
+  --line: #4A2232;
+  --text: #F7E9EC;
+  --muted: #C9AEB6;
+  --pink: #FF3D6E;
+  --pink-soft: #FF3D6E33;
+  --gold: #D9A35F;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --script: "Great Vibes", "Brush Script MT", cursive;
+  --body: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --wrap: 1120px;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 17px/1.6 var(--body); overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: var(--pink); }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: var(--wrap); margin: 0 auto; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand svg { width: 40px; height: 40px; flex-shrink: 0; }
+.brand b { font: italic 900 22px/1 var(--display); letter-spacing: -0.5px; }
+.brand i { font: 400 28px/1 var(--script); color: var(--pink); font-style: normal; }
+.nav-side { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: center; }
+nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+nav a:hover { color: var(--text); }
+nav a.cta-sm { color: var(--ground); background: var(--pink); padding: 6px 14px; border-radius: 999px; }
+nav a.cta-sm:hover { color: var(--ground); background: var(--text); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang button { min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 14px/1 var(--body); letter-spacing: 0.04em; cursor: pointer; }
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--ground); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; padding-block: 72px 56px; }
+.eyebrow { font: 500 13px/1.4 var(--body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 18px; }
+h1 { font: italic 900 clamp(44px, 7vw, 84px)/0.98 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h1 .script { font: 400 1.25em/0.8 var(--script); color: var(--pink); letter-spacing: 0; display: inline-block; transform: rotate(-6deg); text-shadow: 0 0 24px var(--pink-soft), 0 0 48px var(--pink-soft); }
+.lede { font-size: 19px; color: var(--muted); max-width: 34em; margin: 24px 0 32px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 700 16px/1 var(--body); text-decoration: none; border: 2px solid var(--pink); cursor: pointer; }
+.btn-primary { background: var(--pink); color: var(--ground); }
+.btn-primary:hover { background: var(--text); border-color: var(--text); color: var(--ground); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--text); }
+.price-tag { font-size: 15px; color: var(--muted); margin: 22px 0 0; }
+.price-tag strong { color: var(--gold); font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mark { width: 100%; max-width: 420px; justify-self: center; filter: drop-shadow(0 0 40px #FF3D6E55); }
+.waves path { animation: drift 7s ease-in-out infinite alternate; }
+.waves path:nth-child(2) { animation-duration: 9s; }
+@keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+
+/* Facts strip */
+.facts { border-block: 1px solid var(--line); background: var(--ground-2); }
+.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts li { padding-block: 22px; padding-inline: 16px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.facts li:first-child { border-left: 0; }
+.facts b { font: italic 700 30px/1.1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts span { font-size: 14px; color: var(--muted); }
+
+/* Sections */
+section.block .wrap { padding-block: 88px; }
+h2 { font: italic 900 clamp(34px, 4.6vw, 52px)/1.05 var(--display); letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+h2 em { font: 400 1.2em/0.8 var(--script); color: var(--pink); }
+.intro { color: var(--muted); max-width: 40em; margin: 0 0 48px; font-size: 18px; }
+h3 { font: italic 700 26px/1.2 var(--display); margin: 0; }
+
+/* Ways to paddle */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.way { background: var(--ground-2); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.way.featured { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 20px 60px -30px var(--pink); }
+.way .tag { align-self: flex-start; font: 500 12px/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 6px 10px; }
+.way.featured .tag { color: var(--ground); background: var(--pink); border-color: var(--pink); }
+.way p { margin: 0; color: var(--muted); }
+.way ul { margin: 0; padding-left: 18px; color: var(--text); display: grid; gap: 6px; font-size: 16px; }
+
+/* Blind date */
+.date { background: var(--ground-2); border-block: 1px solid var(--line); }
+.date .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; }
+.steps li::before { counter-increment: s; content: counter(s); font: italic 900 36px/1 var(--display); color: var(--pink); text-align: center; }
+.steps b { display: block; font-size: 18px; margin-bottom: 2px; }
+.steps span { color: var(--muted); }
+blockquote { margin: 32px 0 0; padding: 0; font: italic 700 24px/1.35 var(--display); color: var(--text); }
+blockquote::before { content: "„"; color: var(--pink); }
+blockquote::after { content: "”"; color: var(--pink); }
+:root[lang="en"] blockquote::before { content: "“"; }
+.quote-note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+/* Included + safety */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panel { border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.checks li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.checks svg { width: 24px; height: 24px; margin-top: 2px; }
+.checks b { display: block; }
+.checks span { color: var(--muted); font-size: 16px; }
+
+/* Pricing calculator */
+.price { background: var(--ground-2); border-block: 1px solid var(--line); }
+.price .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.big-price { font: italic 900 clamp(64px, 10vw, 120px)/0.9 var(--display); color: var(--text); font-variant-numeric: tabular-nums; margin: 8px 0; }
+.big-price small { font: 500 18px/1.3 var(--body); color: var(--muted); display: block; margin-top: 12px; font-style: normal; }
+.calc { background: var(--ground); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: grid; gap: 24px; }
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 500; font-size: 15px; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 14px; }
+.row output { min-width: 3ch; font: italic 700 28px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--pink); height: 32px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; flex-wrap: wrap; }
+.total span { color: var(--muted); }
+.total strong { font: italic 900 44px/1 var(--display); color: var(--pink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-note { margin: 0; font-size: 15px; color: var(--muted); }
+.calc-note.group { color: var(--gold); }
+
+/* Booking */
+.book .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; }
+form { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+form .full { grid-column: 1 / -1; }
+input[type=text], input[type=date], input[type=number], select, textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--ground-2); color: var(--text); font: 400 16px/1.4 var(--body);
+}
+textarea { min-height: 110px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink); outline-offset: 1px; border-color: transparent; }
+.result { grid-column: 1 / -1; background: var(--ground-2); border: 1px dashed var(--gold); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.result pre { margin: 0; white-space: pre-wrap; font: 400 15px/1.55 var(--body); color: var(--text); }
+.result p { margin: 0; color: var(--muted); font-size: 15px; }
+.contact dl { margin: 0; display: grid; gap: 16px; }
+.contact dt { font: 500 12px/1.4 var(--body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.contact dd { margin: 2px 0 0; font-size: 18px; overflow-wrap: anywhere; }
+.contact dd small { display: block; font-size: 14px; color: var(--muted); }
+.contact .nowrap { white-space: nowrap; }
+.socials { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); background: var(--ground-2); }
+footer .wrap { padding-block: 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; font-size: 15px; color: var(--muted); }
+footer h4 { margin: 0 0 10px; font: 500 12px/1.4 var(--body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+footer p { margin: 0 0 10px; }
+.crew { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 6px; }
+.crew b { color: var(--text); font-weight: 500; }
+.student { display: inline-block; border: 1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 4px 12px; font-size: 13px; margin-bottom: 12px; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .date .wrap, .price .wrap, .book .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { padding-block: 40px; gap: 32px; }
+  .mark { max-width: 280px; order: -1; }
+  .ways, .two { grid-template-columns: minmax(0, 1fr); }
+  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts li:nth-child(3) { border-left: 0; }
+  .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  section.block .wrap { padding-block: 60px; }
+}
+@media (max-width: 520px) {
+  form { grid-template-columns: minmax(0, 1fr); }
+  nav ul { gap: 4px 14px; }
+  nav a { font-size: 14px; }
+  .panel, .calc { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lips" viewBox="0 0 100 60">
+      <path d="M5 30 C20 12 35 8 44 16 C47 18 50 19 50 19 C50 19 53 18 56 16 C65 8 80 12 95 30 C80 31 65 32 50 32 C35 32 20 31 5 30 Z"/>
+      <path d="M5 31 C20 35 35 36 50 36 C65 36 80 35 95 31 C82 50 65 56 50 56 C35 56 18 50 5 31 Z"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#FF3D6E" stroke-width="1.6"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FF3D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="#D9A35F" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#D9A35F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="#start" aria-label="Paddle Me Baby, strona główna" data-en-aria-label="Paddle Me Baby, home">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="93" fill="#2A0F1B" stroke="#D9A35F" stroke-width="5"/>
+        <path d="M18 104 C40 128 70 140 100 140 C130 140 160 128 182 100 C150 122 120 126 100 124 C80 126 50 122 18 104 Z" fill="#FF3D6E"/>
+        <g transform="rotate(-32 100 120)"><rect x="38" y="116" width="124" height="7" rx="3" fill="#D9A35F"/><ellipse cx="36" cy="120" rx="18" ry="9" fill="#D9A35F"/><ellipse cx="164" cy="120" rx="18" ry="9" fill="#D9A35F"/></g>
+        <use href="#lips" x="112" y="40" width="50" height="30" fill="#FF3D6E"/>
+      </svg>
+      <span><b>Paddle me</b> <i>baby</i></span>
+    </a>
+    <div class="nav-side">
+      <nav aria-label="Menu główne" data-en-aria-label="Main menu">
+        <ul>
+          <li><a href="#oferta" data-en="Offer">Oferta</a></li>
+          <li><a href="#randka" data-en="Blind date">Randka w ciemno</a></li>
+          <li><a href="#cennik" data-en="Prices">Cennik</a></li>
+          <li><a href="#kontakt" data-en="Contact">Kontakt</a></li>
+          <li><a href="#rezerwacja" class="cta-sm" data-en="Book">Rezerwuj</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Język / Language">
+        <button type="button" id="lang-pl" lang="pl" aria-pressed="true">PL</button>
+        <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="start">
+  <section class="hero band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-en="Kayak rental · Wrocław · Odra river">Wypożyczalnia kajaków · Wrocław · Odra</p>
+        <h1 data-en="See Wrocław from the water. Best enjoyed <span class=&quot;script&quot;>for two</span>">Zobacz Wrocław z wody. Najlepiej <span class="script">we dwoje</span></h1>
+        <p class="lede" data-en="Two-person kayaks on the Odra: for a spontaneous escape for two, an outing with friends, a company team event or a blind date where the only thing you have to share is the paddling.">Dwuosobowe kajaki na Odrze: na spontaniczną ucieczkę we dwoje, wypad ze znajomymi, firmową integrację albo randkę w ciemno, na której jedyne, co musicie dzielić, to wiosłowanie.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#rezerwacja" data-en="Book a kayak">Zarezerwuj kajak</a>
+          <a class="btn btn-ghost" href="#randka" data-en="How does a blind date work?">Jak działa randka w ciemno?</a>
+        </div>
+        <p class="price-tag" data-en="<strong>PLN 50</strong> per hour per kayak · equipment and briefing included"><strong>50 zł</strong> za godzinę za kajak · sprzęt i instruktaż w cenie</p>
+      </div>
+      <svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Logo Paddle Me Baby: kajak z wiosłem na falach i odcisk szminki" data-en-aria-label="Paddle Me Baby logo: a kayak with a paddle on the waves and a lipstick kiss">
+        <defs><clipPath id="heroClip"><circle cx="100" cy="100" r="93"/></clipPath></defs>
+        <circle cx="100" cy="100" r="93" fill="#2A0F1B" stroke="#D9A35F" stroke-width="2.5"/>
+        <g clip-path="url(#heroClip)">
+          <use href="#lips" transform="translate(112 38) rotate(-12)" width="50" height="30" fill="#FF3D6E"/>
+          <g class="waves">
+            <path d="M-25 148 q12.5 -7 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#FF3D6E" stroke-width="2" opacity="0.55"/>
+            <path d="M-25 164 q12.5 -7 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#FF3D6E" stroke-width="2" opacity="0.3"/>
+          </g>
+        </g>
+        <path d="M18 104 C40 128 70 140 100 140 C130 140 160 128 182 100 C150 122 120 126 100 124 C80 126 50 122 18 104 Z" fill="#FF3D6E"/>
+        <ellipse cx="100" cy="127" rx="13" ry="3" fill="#2A0F1B"/>
+        <g transform="rotate(-32 100 120)"><rect x="38" y="118" width="124" height="4" rx="2" fill="#D9A35F"/><ellipse cx="36" cy="120" rx="16" ry="7" fill="#D9A35F"/><ellipse cx="164" cy="120" rx="16" ry="7" fill="#D9A35F"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="facts band">
+    <div class="wrap">
+      <ul>
+        <li><b>30</b><span data-en="two-person kayaks">dwuosobowych kajaków</span></li>
+        <li><b data-en="up to 60">do 60</b><span data-en="people on one trip">osób na jednej wyprawie</span></li>
+        <li><b data-en="PLN 50">50 zł</b><span data-en="per hour per kayak">za godzinę za kajak</span></li>
+        <li><b data-en="PLN 0">0 zł</b><span data-en="extra for paddles and life jackets">dopłaty za wiosła i kamizelki</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="block band" id="oferta">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Offer">Oferta</p>
+      <h2 data-en="Three ways to find your <em>rhythm</em> together">Trzy sposoby, żeby <em>razem</em> złapać rytm</h2>
+      <p class="intro" data-en="Every kayak seats two, so nobody paddles alone. Choose who you want to share the paddle with.">Każdy kajak jest dwuosobowy, więc na wodzie nikt nie płynie sam. Wybierz, z kim chcesz dzielić wiosło.</p>
+      <div class="ways">
+        <article class="way featured">
+          <span class="tag" data-en="Bestseller">Hit</span>
+          <h3 data-en="Kayak blind date">Kajakowa randka w ciemno</h3>
+          <p data-en="Two strangers, one kayak and the city seen from the river. The conversation starts by itself when you have to agree on who steers.">Dwie nieznajome osoby, jeden kajak i miasto z perspektywy rzeki. Rozmowa sama się zaczyna, kiedy trzeba ustalić, kto steruje.</p>
+          <ul data-en="<li>come on your own</li><li>we pair you with a kayak partner</li><li>no interview across a café table</li>"><li>przychodzisz sam lub sama</li><li>dobieramy Ci partnera do kajaka</li><li>żadnego przesłuchania przy stoliku</li></ul>
+        </article>
+        <article class="way">
+          <span class="tag" data-en="Friends">Znajomi</span>
+          <h3 data-en="Outings, birthdays, your crew">Wypad, urodziny, ekipa</h3>
+          <p data-en="Bring the whole crew. Paddle together, laugh together and see a side of Wrocław most locals never see.">Zbierz całą załogę. Wiosłujecie razem, śmiejecie się razem i oglądacie Wrocław od strony, której nie zna większość mieszkańców.</p>
+          <ul data-en="<li>from one to 30 kayaks</li><li>great for birthdays and hen parties</li><li>on a whim or booked ahead</li>"><li>od jednego do 30 kajaków</li><li>idealne na urodziny i wieczory panieńskie</li><li>spontanicznie albo z rezerwacją</li></ul>
+        </article>
+        <article class="way">
+          <span class="tag" data-en="Companies">Firmy</span>
+          <h3 data-en="Team building on the Odra">Team building na Odrze</h3>
+          <p data-en="Turn colleagues into crewmates. Paddling together does more for a team than another presentation in a meeting room.">Zamień kolegów z biura w załogę. Wspólne wiosłowanie robi więcej dla zespołu niż kolejna prezentacja w sali konferencyjnej.</p>
+          <ul data-en="<li>up to 60 people at once</li><li>custom quotes for groups</li><li>short briefing before you start</li>"><li>nawet 60 osób naraz</li><li>indywidualna wycena dla grup</li><li>krótkie szkolenie na start</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="date block band" id="randka">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-en="Blind date">Randka w ciemno</p>
+        <h2 data-en="Tired of dating apps? <em>Hop in</em>">Zmęczony aplikacjami? <em>Wsiadaj</em></h2>
+        <p class="intro" style="margin-bottom:0" data-en="Café dates can feel like job interviews. In a kayak you sit side by side, look at the same city and share one task. Even if there's no spark, you still get a great afternoon on the water.">Randki w kawiarni potrafią przypominać rozmowę o pracę. W kajaku siedzicie obok siebie, patrzycie na to samo miasto i macie wspólne zadanie. Nawet jeśli nie zaiskrzy, i tak spędzisz świetne popołudnie na wodzie.</p>
+        <blockquote data-en="Going for a stroll feels so much more casual and there is more to look at to strike up random conversation.">Spacer jest dużo luźniejszy, a dookoła jest więcej rzeczy, od których można zacząć rozmowę.</blockquote>
+        <p class="quote-note" data-en="A comment from a Reddit thread about first-date ideas. We just add the river.">Komentarz z wątku na Reddicie o pomysłach na pierwsze randki. My dorzucamy do tego rzekę.</p>
+      </div>
+      <ol class="steps">
+        <li><div data-en="<b>Sign up on your own</b><span>Pick a date in the form below and choose “blind date”.</span>"><b>Zapisujesz się sam lub sama</b><span>Wybierasz termin w formularzu poniżej i zaznaczasz „randka w ciemno”.</span></div></li>
+        <li><div data-en="<b>Know the rules before you start</b><span>You know what the event looks like, how long it takes and what it costs before you meet anyone.</span>"><b>Poznajesz zasady przed startem</b><span>Wiesz, jak wygląda wydarzenie, ile trwa i ile kosztuje, zanim kogokolwiek spotkasz.</span></div></li>
+        <li><div data-en="<b>A short briefing at the pier</b><span>Life jackets, paddles and a few safety rules. No experience needed.</span>"><b>Krótki instruktaż na przystani</b><span>Kamizelki, wiosła i kilka zasad bezpieczeństwa. Nie potrzebujesz doświadczenia.</span></div></li>
+        <li><div data-en="<b>Paddle off together</b><span>One kayak, two people and the Odra. The rest is up to you.</span>"><b>Wypływacie razem</b><span>Jeden kajak, dwie osoby i Odra. Reszta zależy od was.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Included">W cenie</p>
+      <h2 data-en="You bring the humour, we bring <em>the rest</em>">Ty przynosisz humor, my <em>resztę</em></h2>
+      <p class="intro" data-en="You don't need your own gear or any experience. Wear comfortable clothes that can get a little wet.">Nie musisz mieć własnego sprzętu ani doświadczenia. Przyjdź w wygodnych ubraniach, które mogą się trochę zamoczyć.</p>
+      <div class="two">
+        <div class="panel">
+          <h3 data-en="Gear and getting started">Sprzęt i start</h3>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#check"/></svg><div data-en="<b>Two-person kayak</b><span>for an hour or longer, as you like</span>"><b>Dwuosobowy kajak</b><span>na godzinę lub dłużej, jak wolisz</span></div></li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg><div data-en="<b>Paddles</b><span>one for each person in the kayak</span>"><b>Wiosła</b><span>po jednym dla każdej osoby w kajaku</span></div></li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg><div data-en="<b>Life jackets</b><span>for every participant, at no extra cost</span>"><b>Kamizelki asekuracyjne</b><span>dla każdego uczestnika, bez dopłat</span></div></li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg><div data-en="<b>Briefing before you start</b><span>how to get in, how to steer and how to get back to the pier</span>"><b>Instruktaż na start</b><span>jak wsiąść, jak sterować i jak wrócić na przystań</span></div></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 data-en="Safety comes first">Bezpieczeństwo przede wszystkim</h3>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#shield"/></svg><div data-en="<b>Well-kept equipment</b><span>kayaks, paddles and life jackets checked regularly</span>"><b>Zadbany sprzęt</b><span>regularnie sprawdzane kajaki, wiosła i kamizelki</span></div></li>
+            <li><svg aria-hidden="true"><use href="#shield"/></svg><div data-en="<b>Clear rules</b><span>before you set off, we explain how to behave on the river</span>"><b>Jasne zasady</b><span>przed wypłynięciem mówimy, jak zachować się na rzece</span></div></li>
+            <li><svg aria-hidden="true"><use href="#shield"/></svg><div data-en="<b>We check the weather</b><span>in bad conditions we move your trip to another day</span>"><b>Sprawdzamy pogodę</b><span>przy złych warunkach przełożymy wyprawę na inny dzień</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="price block band" id="cennik">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-en="Prices">Cennik</p>
+        <h2 data-en="Simple and <em>fair</em>">Prosto i <em>uczciwie</em></h2>
+        <div class="big-price"><span data-en="PLN 50">50 zł</span><small data-en="per hour for one two-person kayak, so PLN 25 per person. Larger groups get a custom quote.">za godzinę za jeden dwuosobowy kajak, czyli 25 zł na osobę. Większym grupom przygotujemy indywidualną wycenę.</small></div>
+      </div>
+      <div class="calc" aria-labelledby="calc-title">
+        <h3 id="calc-title" data-en="Price your trip">Policz swoją wyprawę</h3>
+        <div class="field">
+          <label for="kayaks" data-en="Number of kayaks">Liczba kajaków</label>
+          <div class="row"><input type="range" id="kayaks" min="1" max="30" value="1"><output id="kayaks-out" for="kayaks">1</output></div>
+          <span class="calc-note" id="people">to 2 osoby</span>
+        </div>
+        <div class="field">
+          <label for="hours" data-en="Number of hours">Liczba godzin</label>
+          <div class="row"><input type="range" id="hours" min="1" max="8" value="2"><output id="hours-out" for="hours">2</output></div>
+        </div>
+        <div class="total"><span data-en="Total at list price">Razem według cennika</span><strong id="total">100 zł</strong></div>
+        <p class="calc-note" id="group-note">Cena orientacyjna: 50 zł × liczba kajaków × liczba godzin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="book block band" id="rezerwacja">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-en="Booking">Rezerwacja</p>
+        <h2 data-en="Ready to <em>set off?</em>">Gotowy, żeby <em>wypłynąć?</em></h2>
+        <p class="intro" style="margin-bottom:28px" data-en="Fill in the form and we'll prepare your booking request. Copy it and send it to us in a message.">Wypełnij formularz, a przygotujemy treść zgłoszenia. Skopiuj ją i wyślij nam wiadomością.</p>
+        <form id="booking" novalidate>
+          <div class="field">
+            <label for="f-name" data-en="First name">Imię</label>
+            <input type="text" id="f-name" name="name" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="f-date" data-en="Preferred date">Preferowany termin</label>
+            <input type="date" id="f-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="f-type" data-en="Type of trip">Rodzaj wyprawy</label>
+            <select id="f-type" name="type">
+              <option value="duo" data-en="A trip for two">Wypad we dwoje</option>
+              <option value="blind" data-en="Blind date">Randka w ciemno</option>
+              <option value="friends" data-en="Friends / birthday">Znajomi / urodziny</option>
+              <option value="team" data-en="Company team building">Team building dla firmy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-kayaks" data-en="Number of kayaks">Liczba kajaków</label>
+            <input type="number" id="f-kayaks" name="kayaks" min="1" max="30" value="1" inputmode="numeric">
+          </div>
+          <div class="field full">
+            <label for="f-msg" data-en="Anything else? (optional)">Coś jeszcze? (opcjonalnie)</label>
+            <textarea id="f-msg" name="msg" placeholder="Godzina, okazja, pytania…" data-en-placeholder="Time, occasion, questions…"></textarea>
+          </div>
+          <div class="full actions">
+            <button type="submit" class="btn btn-primary" data-en="Prepare my request">Przygotuj zgłoszenie</button>
+            <span class="calc-note" id="form-error" role="alert"></span>
+          </div>
+          <div class="result" id="result" hidden>
+            <pre id="result-text"></pre>
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="copy" data-en="Copy text">Skopiuj treść</button>
+              <span class="calc-note" id="copy-status" role="status"></span>
+            </div>
+            <p data-en="This form doesn't send anything on its own. Send the copied text by e-mail or as a message on Instagram, Facebook or TikTok, and we'll confirm the date.">Formularz niczego nie wysyła automatycznie. Wyślij skopiowaną treść e-mailem albo wiadomością na Instagramie, Facebooku lub TikToku, a potwierdzimy termin.</p>
+          </div>
+        </form>
+      </div>
+      <aside class="contact panel" id="kontakt" aria-labelledby="contact-title">
+        <h3 id="contact-title" data-en="Contact">Kontakt</h3>
+        <dl>
+          <div><dt data-en="Starting point">Miejsce startu</dt><dd data-en="Wrocław, on the Odra, next to Forma Płynna">Wrocław, nad Odrą, obok Formy Płynnej</dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:kontakt@paddlemebaby.pl">kontakt@paddlemebaby.pl</a></dd></div>
+          <div><dt data-en="Phone">Telefon</dt><dd><a class="nowrap" href="tel:+48512345678">+48 512 345 678</a></dd></div>
+          <div><dt data-en="Opening hours">Godziny otwarcia</dt><dd data-en="Season May–September, daily 10:00 until sunset<small>when the weather and river conditions allow</small>">Sezon maj–wrzesień, codziennie 10:00 – zachód słońca<small>gdy pozwala pogoda i stan rzeki</small></dd></div>
+          <div><dt data-en="Find us">Znajdziesz nas</dt><dd class="socials">
+            <a href="https://www.instagram.com/paddlemebaby">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61595627997415">Facebook</a>
+            <a href="https://www.tiktok.com/@paddlemebaby">TikTok</a>
+          </dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <span class="student" data-en="Student project">Projekt studencki</span>
+      <p data-en="Paddle Me Baby is a brand created for the Digital Marketing and Social Media course (winter semester 2026/2027). The offer, prices, events and contact details are part of the project.">Paddle Me Baby to marka stworzona na potrzeby kursu Digital Marketing and Social Media (semestr zimowy 2026/2027). Oferta, ceny, wydarzenia i dane kontaktowe mają charakter projektowy.</p>
+      <p data-en="This website does not use cookies and does not store form data. Your request only reaches us when you send it yourself.">Ta strona nie używa plików cookie i nie zapisuje danych z formularza. Treść zgłoszenia trafia do nas dopiero wtedy, gdy sam ją wyślesz.</p>
+      <p>paddlemebaby.pl · @paddlemebaby</p>
+    </div>
+    <div>
+      <h4 data-en="Crew">Załoga</h4>
+      <ul class="crew">
+        <li><b>Marcin Gabalewicz</b> · Kowalski</li>
+        <li><b>Maciej Skrzypek</b> · Skipper</li>
+        <li><b>Karolina Rączkowska</b> · Private</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const T = {
+    pl: {
+      locale: 'pl-PL',
+      price: n => n + ' zł',
+      people: p => { const few = p % 10 >= 2 && p % 10 <= 4 && (p % 100 < 10 || p % 100 >= 20); return 'to ' + p + (few ? ' osoby' : ' osób'); },
+      hours: n => n === 1 ? 'godzina' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'godziny' : 'godzin',
+      note: 'Cena orientacyjna: 50 zł × liczba kajaków × liczba godzin.',
+      group: 'Duża grupa? Napisz do nas po indywidualną wycenę.',
+      err: 'Podaj imię i termin, żebyśmy wiedzieli, kogo i kiedy się spodziewać.',
+      copied: 'Skopiowano.',
+      selected: 'Tekst zaznaczony. Skopiuj go skrótem Ctrl+C lub Cmd+C.',
+      lines: (name, date, type, k, msg) => ['Cześć Paddle Me Baby!', 'Chcę zarezerwować kajaki.', 'Imię: ' + name, 'Termin: ' + date, 'Rodzaj wyprawy: ' + type, 'Liczba kajaków: ' + k + ' (do ' + k * 2 + ' osób)'].concat(msg ? ['Uwagi: ' + msg] : [])
+    },
+    en: {
+      locale: 'en-GB',
+      price: n => 'PLN ' + n,
+      people: p => 'seats ' + p + ' people',
+      hours: n => n === 1 ? 'hour' : 'hours',
+      note: 'Estimated price: PLN 50 × kayaks × hours.',
+      group: 'Big group? Message us for a custom quote.',
+      err: 'Please add your name and a date so we know who to expect and when.',
+      copied: 'Copied.',
+      selected: 'Text selected. Copy it with Ctrl+C or Cmd+C.',
+      lines: (name, date, type, k, msg) => ['Hi Paddle Me Baby!', "I'd like to book kayaks.", 'Name: ' + name, 'Date: ' + date, 'Type of trip: ' + type, 'Kayaks: ' + k + ' (up to ' + k * 2 + ' people)'].concat(msg ? ['Notes: ' + msg] : [])
+    }
+  };
+  let lang = 'pl';
+
+  // Store the Polish originals once, then swap.
+  const textEls = [...document.querySelectorAll('[data-en]')];
+  textEls.forEach(el => { el.dataset.pl = el.innerHTML; });
+  const attrNames = ['aria-label', 'placeholder'];
+  const attrEls = [];
+  attrNames.forEach(a => document.querySelectorAll('[data-en-' + a + ']').forEach(el => {
+    el.setAttribute('data-pl-' + a, el.getAttribute(a) || '');
+    attrEls.push([el, a]);
+  }));
+
+  const PRICE = 50;
+  const k = document.getElementById('kayaks'), h = document.getElementById('hours');
+  const kOut = document.getElementById('kayaks-out'), hOut = document.getElementById('hours-out');
+  const total = document.getElementById('total'), people = document.getElementById('people'), note = document.getElementById('group-note');
+
+  function update() {
+    const t = T[lang], kv = +k.value, hv = +h.value;
+    kOut.textContent = kv; hOut.textContent = hv;
+    people.textContent = t.people(kv * 2);
+    total.textContent = t.price(new Intl.NumberFormat(t.locale).format(PRICE * kv * hv));
+    h.setAttribute('aria-valuetext', hv + ' ' + t.hours(hv));
+    note.textContent = kv >= 10 ? t.group : t.note;
+    note.classList.toggle('group', kv >= 10);
+  }
+  k.addEventListener('input', update);
+  h.addEventListener('input', update);
+
+  const form = document.getElementById('booking'), result = document.getElementById('result'), text = document.getElementById('result-text');
+  const err = document.getElementById('form-error'), copyBtn = document.getElementById('copy'), copyStatus = document.getElementById('copy-status');
+
+  function buildRequest() {
+    const t = T[lang];
+    const name = form.elements.name.value.trim(), date = form.elements.date.value;
+    const kay = Math.min(30, Math.max(1, parseInt(form.elements.kayaks.value, 10) || 1));
+    if (!name || !date) { err.textContent = t.err; return false; }
+    err.textContent = '';
+    const [y, m, d] = date.split('-').map(Number);
+    const when = new Date(y, m - 1, d).toLocaleDateString(t.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const type = form.elements.type.selectedOptions[0].textContent;
+    text.textContent = t.lines(name, when, type, kay, form.elements.msg.value.trim()).join('\n');
+    copyStatus.textContent = '';
+    result.hidden = false;
+    return true;
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); buildRequest(); });
+
+  copyBtn.addEventListener('click', () => {
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(text);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copyStatus.textContent = T[lang].selected;
+    };
+    try { navigator.clipboard.writeText(text.textContent).then(() => { copyStatus.textContent = T[lang].copied; }, fallback); }
+    catch (e) { fallback(); }
+  });
+
+  const btnPl = document.getElementById('lang-pl'), btnEn = document.getElementById('lang-en');
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    textEls.forEach(el => { el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.pl; });
+    attrEls.forEach(([el, a]) => el.setAttribute(a, el.getAttribute('data-' + l + '-' + a)));
+    btnPl.setAttribute('aria-pressed', String(l === 'pl'));
+    btnEn.setAttribute('aria-pressed', String(l === 'en'));
+    update();
+    if (err.textContent) err.textContent = T[l].err;
+    if (!result.hidden) buildRequest();
+    try { localStorage.setItem('pmb-lang', l); } catch (e) {}
+  }
+  btnPl.addEventListener('click', () => setLang('pl'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  let saved = null;
+  try { saved = localStorage.getItem('pmb-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'pl');
+}
+</script>
+</body>
+</html>
