@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paddle Me Baby</title>
-<meta name="claude:search" content="Strona internetowa wypożyczalni kajaków Paddle Me Baby we Wrocławiu, w ciemnej różowo-złotej kolorystyce, z przełącznikiem języka polski/angielski. Pokazuje ofertę dwuosobowych kajaków na Odrze: randki w ciemno, wypady ze znajomymi i team building. Ma cennik z kalkulatorem, formularz rezerwacji przygotowujący wiadomość do skopiowania oraz dane kontaktowe. Kayak rental website, landing page.">
+<meta name="claude:search" content="Strona internetowa wypożyczalni kajaków Paddle Me Baby we Wrocławiu, w ciemnej różowo-złotej kolorystyce, z przełącznikiem języka polski/angielski. Pokazuje ofertę dwuosobowych kajaków na Odrze: randki w ciemno, wypady ze znajomymi i team building. Ma blog z poradnikami, cennik z kalkulatorem, formularz rezerwacji przygotowujący wiadomość do skopiowania oraz dane kontaktowe. Kayak rental website, landing page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,6 +164,18 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink); outl
 .contact .nowrap { white-space: nowrap; }
 .socials { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 
+/* Blog */
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.post { display: flex; flex-direction: column; background: var(--ground-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
+.post:hover { border-color: var(--pink); color: var(--text); transform: translateY(-3px); }
+.post-art { aspect-ratio: 16 / 9; max-width: 100%; background: var(--ground); border-bottom: 1px solid var(--line); }
+.post-art svg { display: block; width: 100%; height: 100%; }
+.post-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.post-meta { font-size: 13px; color: var(--gold); letter-spacing: 0.04em; }
+.post h3 { font-size: 24px; text-wrap: balance; }
+.post p { margin: 0; color: var(--muted); font-size: 16px; }
+.post-more { margin-top: auto; padding-top: 8px; color: var(--pink); font-weight: 700; font-size: 15px; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); background: var(--ground-2); }
 footer .wrap { padding-block: 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; font-size: 15px; color: var(--muted); }
@@ -177,7 +189,7 @@ footer p { margin: 0 0 10px; }
   .hero .wrap, .date .wrap, .price .wrap, .book .wrap, footer .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { padding-block: 40px; gap: 32px; }
   .mark { max-width: 280px; order: -1; }
-  .ways, .two { grid-template-columns: minmax(0, 1fr); }
+  .ways, .two, .posts { grid-template-columns: minmax(0, 1fr); }
   .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts li:nth-child(3) { border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -221,6 +233,7 @@ footer p { margin: 0 0 10px; }
           <li><a href="#oferta" data-en="Offer">Oferta</a></li>
           <li><a href="#randka" data-en="Blind date">Randka w ciemno</a></li>
           <li><a href="#cennik" data-en="Prices">Cennik</a></li>
+          <li><a href="#blog">Blog</a></li>
           <li><a href="#kontakt" data-en="Contact">Kontakt</a></li>
           <li><a href="#rezerwacja" class="cta-sm" data-en="Book">Rezerwuj</a></li>
         </ul>
@@ -367,6 +380,43 @@ footer p { margin: 0 0 10px; }
         </div>
         <div class="total"><span data-en="Total at list price">Razem według cennika</span><strong id="total">100 zł</strong></div>
         <p class="calc-note" id="group-note">Cena orientacyjna: 50 zł × liczba kajaków × liczba godzin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="blog">
+    <div class="wrap">
+      <p class="eyebrow">Blog</p>
+      <h2 data-en="Before you get <em>in</em>">Zanim <em>wsiądziesz</em></h2>
+      <p class="intro" data-en="Practical guides from our crew: what to wear, how to plan a group outing and where to paddle on your first time.">Praktyczne poradniki od naszej załogi: w co się ubrać, jak zaplanować wyjście w grupie i gdzie popłynąć za pierwszym razem.</p>
+      <div class="posts">
+        <a class="post" href="kajak-wroclaw-pierwszy-raz.html">
+          <div class="post-art"><svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2A0F1B"/><circle cx="238" cy="58" r="30" fill="#FF3D6E" opacity=".35"/><path d="M0 128 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#FF3D6E" stroke-width="3" opacity=".6"/><path d="M0 148 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#FF3D6E" stroke-width="3" opacity=".3"/><path d="M70 104 C100 128 220 128 250 100 C215 114 105 114 70 104 Z" fill="#FF3D6E"/><g transform="rotate(-28 160 106)"><rect x="96" y="104" width="128" height="5" rx="2.5" fill="#D9A35F"/><ellipse cx="94" cy="106.5" rx="16" ry="7" fill="#D9A35F"/><ellipse cx="226" cy="106.5" rx="16" ry="7" fill="#D9A35F"/></g></svg></div>
+          <div class="post-body">
+            <span class="post-meta" data-en="Marcin Gabalewicz · 4 min read">Marcin Gabalewicz · 4 min czytania</span>
+            <h3 data-en="Kayak Wrocław: how to prepare for your first time on the Odra">Kajak Wrocław: jak przygotować się do pierwszego razu na Odrze</h3>
+            <p data-en="What to wear, what to bring, how the briefing works and why the first ten minutes always go in circles.">Co założyć, co zabrać, jak wygląda instruktaż i dlaczego pierwsze 10 minut zawsze kręcicie się w kółko.</p>
+            <span class="post-more" data-en="Read the guide →">Czytaj poradnik →</span>
+          </div>
+        </a>
+        <a class="post" href="wypozyczalnia-kajakow-wroclaw-grupy.html">
+          <div class="post-art"><svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2A0F1B"/><path d="M0 140 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#FF3D6E" stroke-width="3" opacity=".45"/><g fill="#FF3D6E"><path d="M30 70 C50 86 110 86 130 68 C110 78 50 78 30 70 Z"/><path d="M180 62 C200 78 260 78 280 60 C260 70 200 70 180 62 Z" opacity=".8"/><path d="M90 116 C110 132 170 132 190 114 C170 124 110 124 90 116 Z"/><path d="M210 120 C230 136 290 136 310 118 C290 128 230 128 210 120 Z" opacity=".7"/></g><g fill="#D9A35F"><circle cx="66" cy="62" r="6"/><circle cx="94" cy="62" r="6"/><circle cx="216" cy="54" r="6"/><circle cx="244" cy="54" r="6"/><circle cx="126" cy="108" r="6"/><circle cx="154" cy="108" r="6"/><circle cx="246" cy="112" r="6"/><circle cx="274" cy="112" r="6"/></g></svg></div>
+          <div class="post-body">
+            <span class="post-meta" data-en="Maciej Skrzypek · 4 min read">Maciej Skrzypek · 4 min czytania</span>
+            <h3 data-en="Kayak rental in Wrocław: outings for groups and teams">Wypożyczalnia kajaków Wrocław: wyjścia dla grup i firm</h3>
+            <p data-en="How to plan a birthday, a hen party or a team event for up to 60 people, with a sample budget.">Jak zaplanować urodziny, wieczór panieński albo integrację firmy dla maksymalnie 60 osób. Z przykładowym budżetem.</p>
+            <span class="post-more" data-en="Read the guide →">Czytaj poradnik →</span>
+          </div>
+        </a>
+        <a class="post" href="wroclaw-kajakiem-po-odrze-trasy.html">
+          <div class="post-art"><svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2A0F1B"/><path d="M-10 120 C60 80 120 150 190 100 S300 60 330 80" fill="none" stroke="#4A2232" stroke-width="34" stroke-linecap="round"/><path d="M40 106 C90 92 130 128 190 100 S270 70 290 76" fill="none" stroke="#FF3D6E" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g fill="#D9A35F"><circle cx="40" cy="106" r="8"/><circle cx="190" cy="100" r="6"/><circle cx="290" cy="76" r="6"/></g><path d="M282 40 C282 30 298 30 298 40 C298 50 290 58 290 58 C290 58 282 50 282 40 Z" fill="#FF3D6E"/></svg></div>
+          <div class="post-body">
+            <span class="post-meta" data-en="Karolina Rączkowska · 4 min read">Karolina Rączkowska · 4 min czytania</span>
+            <h3 data-en="Wrocław by kayak on the Odra: route ideas for beginners">Wrocław kajakiem po Odrze: pomysły na trasy dla początkujących</h3>
+            <p data-en="Three routes from our pier, from a one-hour warm-up under the Grunwaldzki Bridge to a sunset paddle.">Trzy trasy z naszej przystani: od godzinnej rozgrzewki pod Mostem Grunwaldzkim po pływanie o zachodzie słońca.</p>
+            <span class="post-more" data-en="Read the guide →">Czytaj poradnik →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
